@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Bengal AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        hand: ['Dancing Script', 'cursive'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#2563eb',
+                            dark: '#0f172a',
+                            orange: '#f97316',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pop-in': 'popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.7)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-gradient-to-br from-slate-50 to-gray-100 text-slate-900 dark:from-[#050914] dark:to-[#0a0f1e] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden selection:bg-blue-600 selection:text-white">
+
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors duration-300">
+        <div
+            class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-100/40 dark:bg-blue-950/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 mix-blend-multiply dark:mix-blend-soft-light">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gray-100/40 dark:bg-violet-950/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 mix-blend-multiply dark:mix-blend-soft-light">
+        </div>
+    </div>
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 top-0 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="" alt="Logo" class="w-10 h-10 rounded-lg shadow-sm hidden" id="nav-logo">
+                <span class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Royal Bengal <span
+                        class="text-blue-700 dark:text-blue-400">AI</span></span>
+            </div>
+
+            <button id="theme-toggle"
+                class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-lg border border-slate-200 dark:border-slate-700 hover:scale-110 transition-transform active:scale-95 group">
+                <svg id="sun-icon" class="w-6 h-6 text-amber-500 hidden drop-shadow-sm" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                <svg id="moon-icon" class="w-6 h-6 text-blue-400 group-hover:text-blue-300" fill="currentColor"
+                    stroke="none" viewBox="0 0 24 24">
+                    <path d="M20.354 24a9 9 0 01-9-9 9 9 0 019-9 9 9 0 010 18z"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-20">
+        <div class="relative w-48 h-48 md:w-56 md:h-56 mb-10 opacity-0" id="hero-logo-container">
+            <div
+                class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-cyan-400 dark:from-blue-800 dark:to-violet-800 rounded-2xl blur-2xl opacity-20 dark:opacity-50 animate-pulse">
+            </div>
+            <img src="" alt="Royal Bengal AI Logo"
+                class="relative w-full h-full object-cover rounded-2xl shadow-2xl border-4 border-white dark:border-slate-800 z-10"
+                id="hero-logo-image">
+        </div>
+
+        <h1
+            class="text-5xl md:text-7xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-900 to-blue-600 dark:from-white dark:to-blue-200 tracking-tight drop-shadow-sm animate-pop-in">
+            Royal Bengal AI
+        </h1>
+
+        <div class="h-16 md:h-20 flex items-center justify-center">
+            <h2 class="text-xl md:text-3xl font-bold text-blue-700 dark:text-blue-400" id="typewriter-text"></h2>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-8 opacity-0 translate-y-10" id="hero-content">
+            <p class="text-slate-700 dark:text-slate-400 leading-relaxed text-lg md:text-xl font-medium">
+                Royal Bengal AI is Bangladesh’s most advanced AI-learning and creative innovation studio. We help
+                learners master real digital skills using cutting-edge AI tools creation, automated content workflows,
+                and AI-powered marketing.
+            </p>
+
+            <div class="pt-6">
+                <span
+                    class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-blue-200 dark:border-slate-700 text-blue-800 dark:text-blue-300 font-semibold text-sm shadow-md hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-800 transition-all cursor-default">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+                    Learn AI skills. Build real projects. Become future-ready.
+                </span>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce text-slate-500 dark:text-slate-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 md:px-10 max-w-7xl mx-auto">
+        <div class="text-center mb-20 scroll-trigger">
+            <h2 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-4">Our Projects</h2>
+            <div
+                class="w-24 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 dark:from-blue-500 dark:to-purple-500 mx-auto rounded-full">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="project-card scroll-trigger group">
+                <div class="h-full p-8 flex flex-col justify-between relative z-10">
+                    <div>
+                        <div
+                            class="w-14 h-14 bg-blue-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-6 text-3xl group-hover:bg-orange-100 dark:group-hover:bg-slate-700 transition-colors shadow-sm">
+                            🎵</div>
+                        <h3
+                            class="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                            Dhumketu AI Music</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed font-medium">AI-generated
+                            music video creation platform tailored for modern creators.</p>
+                    </div>
+                    <button class="project-btn">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card scroll-trigger group">
+                <div class="h-full p-8 flex flex-col justify-between relative z-10">
+                    <div>
+                        <div
+                            class="w-14 h-14 bg-blue-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-6 text-3xl group-hover:bg-orange-100 dark:group-hover:bg-slate-700 transition-colors shadow-sm">
+                            📰</div>
+                        <h3
+                            class="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                            News Automation</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed font-medium">Automated news
+                            posting pipeline powered by intelligent content agents.</p>
+                    </div>
+                    <button class="project-btn">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card scroll-trigger group">
+                <div class="h-full p-8 flex flex-col justify-between relative z-10">
+                    <div>
+                        <div
+                            class="w-14 h-14 bg-blue-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-6 text-3xl group-hover:bg-orange-100 dark:group-hover:bg-slate-700 transition-colors shadow-sm">
+                            🚗</div>
+                        <h3
+                            class="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                            Parking Lot</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed font-medium">Smart parking
+                            management and real-time detection system.</p>
+                    </div>
+                    <button class="project-btn">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card scroll-trigger group">
+                <div class="h-full p-8 flex flex-col justify-between relative z-10">
+                    <div>
+                        <div
+                            class="w-14 h-14 bg-blue-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-6 text-3xl group-hover:bg-orange-100 dark:group-hover:bg-slate-700 transition-colors shadow-sm">
+                            💻</div>
+                        <h3
+                            class="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                            News Portal</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed font-medium">Admin dashboard
+                            for managing and reviewing AI-generated news.</p>
+                    </div>
+                    <button class="project-btn">View Project</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-4 md:px-10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div
+                class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none scroll-trigger hover:border-blue-300 dark:hover:border-blue-900 transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]">
+                <h3 class="text-3xl font-bold mb-8 text-blue-700 dark:text-blue-400 flex items-center gap-3">
+                    <span class="p-2 bg-blue-50 dark:bg-slate-800 rounded-lg text-2xl shadow-sm">🎯</span> Mission
+                </h3>
+                <ul class="space-y-5 text-slate-700 dark:text-slate-300 font-medium">
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-orange-500 mt-2 flex-shrink-0"></span>Youth are empowered
+                        through real AI learning.</li>
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-orange-500 mt-2 flex-shrink-0"></span>Essential digital and
+                        creative skills are practiced.</li>
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-orange-500 mt-2 flex-shrink-0"></span>Students gain real
+                        project-building experience.</li>
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-orange-500 mt-2 flex-shrink-0"></span>AI-powered products and
+                        solutions are developed.</li>
+                </ul>
+            </div>
+
+            <div
+                class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none scroll-trigger hover:border-blue-300 dark:hover:border-blue-900 transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]">
+                <h3 class="text-3xl font-bold mb-8 text-blue-700 dark:text-blue-400 flex items-center gap-3">
+                    <span class="p-2 bg-blue-50 dark:bg-slate-800 rounded-lg text-2xl shadow-sm">🌎</span> Vision
+                </h3>
+                <ul class="space-y-5 text-slate-700 dark:text-slate-300 font-medium">
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-blue-600 mt-2 flex-shrink-0"></span>A future-ready AI
+                        ecosystem is being built.</li>
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-blue-600 mt-2 flex-shrink-0"></span>Young talents are guided
+                        toward global careers.</li>
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-blue-600 mt-2 flex-shrink-0"></span>Innovation and creativity
+                        are encouraged through real work.</li>
+                    <li class="flex items-start gap-4"><span
+                            class="w-2 h-2 rounded-full bg-blue-600 mt-2 flex-shrink-0"></span>Sustainable digital
+                        income opportunities are created.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <footer
+        class="pt-32 pb-10 text-center relative overflow-hidden h-[60vh] flex flex-col justify-between bg-white/50 dark:bg-[#0b1120]/50 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+
+        <h2 class="font-hand text-5xl md:text-6xl text-slate-800 dark:text-white relative z-10 scroll-trigger mt-10"
+            id="footer-text"></h2>
+
+        <div class="relative z-20 flex flex-col items-center gap-6 mb-8">
+
+            <div
+                class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-full px-8 py-3 shadow-lg dark:shadow-none flex items-center gap-6 transform hover:-translate-y-1 transition-all duration-300">
+                <a href="terms.html"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
+                    </svg>
+                    Terms & Conditions
+                </a>
+                <div class="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+                <a href="privacy.html"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                        </path>
+                    </svg>
+                    Privacy Policy
+                </a>
+            </div>
+
+            <p class="text-[12px] text-slate-400 dark:text-slate-500 font-semibold tracking-wide">Gemini can make
+                mistakes, so double-check it</p>
+        </div>
+
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="spark animate-float bg-blue-200 dark:bg-blue-900 opacity-50" style="top: 20%; left: 20%;"></div>
+            <div class="spark animate-float bg-orange-200 dark:bg-purple-900 opacity-50"
+                style="top: 80%; right: 20%; animation-delay: 1s;"></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
